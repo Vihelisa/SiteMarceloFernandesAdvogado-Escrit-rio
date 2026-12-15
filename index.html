@@ -116,6 +116,15 @@ nav.main .logo{display:block;height:calc(68*var(--u));width:auto;filter:drop-sha
 .adin h3{font-size:calc(24*var(--u));font-weight:400;color:#E2CFA8}
 .panel .adin p{margin-top:calc(8*var(--u));font-size:calc(16.5*var(--u))}
 #ui section:not(.on) button{pointer-events:none}
+#p3 .panel{top:calc(160*var(--u));width:calc(580*var(--u))}
+.qfaq{margin-top:calc(16*var(--u));border-top:1px solid rgba(226,207,168,.35)}
+.qfaq details{border-bottom:1px solid rgba(226,207,168,.35)}
+.qfaq summary{list-style:none;cursor:pointer;position:relative;padding:calc(13*var(--u)) calc(34*var(--u)) calc(13*var(--u)) 0;font-family:'Playfair Display',Georgia,serif;font-size:calc(19*var(--u));line-height:1.35;color:#fff;transition:color .25s}
+.qfaq summary::-webkit-details-marker{display:none}
+.qfaq summary::after{content:"+";position:absolute;right:calc(4*var(--u));top:calc(9*var(--u));font-size:calc(24*var(--u));color:var(--gold);transition:transform .3s}
+.qfaq summary:hover,.qfaq summary:focus-visible,.qfaq details[open] summary{color:#E2CFA8}
+.qfaq details[open] summary::after{transform:rotate(45deg)}
+.panel .qfaq p{margin:0;padding:0 0 calc(14*var(--u));font-size:calc(16.5*var(--u));color:rgba(255,255,255,.82)}
 
 .fx{opacity:0;filter:blur(10px);transform:translateY(calc(26*var(--u)));transition:opacity .7s cubic-bezier(.2,.8,.2,1),filter .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none !important}
 .on .fx{opacity:1;filter:none;transform:none;pointer-events:auto !important}
@@ -144,7 +153,7 @@ nav.main .logo{display:block;height:calc(68*var(--u));width:auto;filter:drop-sha
   .explore{left:calc(40*var(--u));right:auto;top:auto;bottom:calc(130*var(--u))}
   #tags{display:none}
   #p1 .panel{width:auto;top:calc(140*var(--u))}
-  #p2 .panel{width:auto;top:calc(140*var(--u))}
+  #p2 .panel,#p3 .panel{width:auto;top:calc(140*var(--u))}
   .shadeV{background:linear-gradient(180deg,rgba(14,22,44,.82) 0%,rgba(14,22,44,.6) 42%,rgba(14,22,44,0) 66%,rgba(14,22,44,.65) 100%)}
   .fcta{left:calc(40*var(--u));right:auto;top:auto;bottom:calc(130*var(--u));flex-wrap:wrap}
   .fin .h1{font-size:calc(54*var(--u))}
@@ -177,13 +186,6 @@ nav.main .logo{display:block;height:calc(68*var(--u));width:auto;filter:drop-sha
 .list{list-style:none}.list li{position:relative;padding-left:20px;margin:6px 0}
 .list li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--gold)}
 .lnk{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:13px;letter-spacing:.18em;font-weight:600;color:var(--ink);border-bottom:1px solid var(--gold);padding-bottom:4px}
-.faq{margin-top:28px;border-top:1px solid #E6E2D8}
-.faq details{border-bottom:1px solid #E6E2D8}
-.faq summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;position:relative;font-family:'Playfair Display',Georgia,serif;font-size:21px;color:var(--ink)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:6px;top:18px;font-size:26px;color:#8C6A33;transition:transform .3s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 0 24px;max-width:70ch;color:#4A5468}
 .contact{background:var(--ink);color:#fff}
 .contact h2{color:#fff}.contact .kick{color:#E2CFA8}.contact .muted{color:rgba(255,255,255,.75)}
 .chan{list-style:none;margin-top:8px}
@@ -289,7 +291,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
     <section id="p2" aria-label="Áreas de atuação"><div class="panel u">
       <div class="ey serif fx">II · A balança</div>
       <h2 class="serif fx d1">Áreas de atuação.</h2>
-      <p class="fx d2">Explicamos as alternativas jurídicas, os riscos e os prazos de cada caminho. Com atuação em comércio exterior e na tributação do agronegócio. Veja se a sua dúvida está entre os temas atendidos:</p>
+      <p class="fx d2">Explicamos as alternativas jurídicas, os riscos e os prazos de cada caminho. Com atuação em comércio exterior e na tributação do agronegócio.</p>
+      <p class="sub fx d2">Análise de intimações e autos de infração, organização de provas, impugnações e recursos nas esferas federal e estadual. Veja se a sua dúvida está entre os temas atendidos:</p>
       <div class="chips fx d3" role="group" aria-label="Áreas de atuação">
         <button type="button" class="chip" aria-expanded="false">CONSULTORIA TRIBUTÁRIA</button>
         <button type="button" class="chip" aria-expanded="false">REFORMA TRIBUTÁRIA</button>
@@ -301,10 +304,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
       <div class="adet fx d4" id="adet" aria-live="polite"><div class="adin"><h3 class="serif" id="adetT"></h3><p id="adetP"></p></div></div>
     </div></section>
 
-    <section id="p3" aria-label="Defesa"><div class="panel u">
+    <section id="p3" aria-label="Dúvidas frequentes"><div class="panel u">
       <div class="ey serif fx">III · A espada</div>
-      <h2 class="serif fx d1">Defesa.</h2>
-      <p class="fx d2">Análise de intimações e autos de infração, organização de provas, impugnações e recursos nas esferas federal e estadual.</p>
+      <h2 class="serif fx d1">Dúvidas frequentes.</h2>
+      <p class="fx d2">A espada simboliza a decisão no momento certo. Diante de uma intimação, de um auto de infração ou de uma mudança na lei, o primeiro passo é saber o que fazer e em qual prazo.</p>
+      <p class="sub fx d2">Estas são as perguntas que costumam abrir a conversa:</p>
+      <div class="qfaq fx d3">
+      <details><summary>Recebi uma intimação fiscal. O que devo separar?</summary><p>Guarde a intimação completa e o comprovante de recebimento. Informe a data de ciência e o prazo indicado pelo órgão.</p></details>
+      <details><summary>Já tenho RESE. Preciso alterá-lo ao aderir ao RECOF?</summary><p>A análise começa pela comparação dos estabelecimentos, produtos e operações previstos em cada ato.</p></details>
+      <details><summary>O que revisar nos contratos com a Reforma Tributária?</summary><p>Comece pelas cláusulas de preço, tributos incluídos e condições de revisão durante a vigência do contrato.</p></details>
+      </div>
     </div></section>
 
     <section id="p4" aria-label="Fundamento"><div class="panel u">
@@ -364,15 +373,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
     </div>
   </div></section>
 
-  <section class="sec" id="duvidas"><div class="wrap">
-    <div class="kick">Dúvidas frequentes</div>
-    <h2>Perguntas que costumam abrir a conversa.</h2>
-    <div class="faq">
-      <details><summary>Recebi uma intimação fiscal. O que devo separar?</summary><p>Guarde a intimação completa e o comprovante de recebimento. Informe a data de ciência e o prazo indicado pelo órgão.</p></details>
-      <details><summary>Já tenho RESE. Preciso alterá-lo ao aderir ao RECOF?</summary><p>A análise começa pela comparação dos estabelecimentos, produtos e operações previstos em cada ato.</p></details>
-      <details><summary>O que revisar nos contratos com a Reforma Tributária?</summary><p>Comece pelas cláusulas de preço, tributos incluídos e condições de revisão durante a vigência do contrato.</p></details>
-    </div>
-  </div></section>
 
   <section class="sec contact" id="contato"><div class="wrap">
     <div class="kick">Contato</div>
@@ -400,6 +400,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
 </div></footer>
 
 <script>
+/* Ao atualizar a página, sempre volta para a homepage */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+window.scrollTo(0, 0);
+window.addEventListener('pageshow', function () { window.scrollTo(0, 0); });
 (function () {
   'use strict';
 
@@ -432,8 +437,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
     { k: 4, u: 0.6, v: 0.58, a: 7.85, b: 8.55 },
     { k: 4, u: 0.8, v: 0.88, a: 7.95, b: 8.55 }
   ];
-  var SCENES = ['O ESCRITÓRIO', 'ÁREAS', 'DEFESA', 'FUNDAMENTO'];
-  var INFO = ['TRIBUTÁRIO E ADUANEIRO', 'ALTERNATIVAS, RISCOS E PRAZOS', 'DEFESA ADMINISTRATIVA', 'DIREITO E CIÊNCIAS CONTÁBEIS'];
+  var SCENES = ['O ESCRITÓRIO', 'ÁREAS', 'DÚVIDAS', 'FUNDAMENTO'];
+  var INFO = ['TRIBUTÁRIO E ADUANEIRO', 'ALTERNATIVAS, RISCOS E PRAZOS', 'PRAZOS E PROVIDÊNCIAS', 'DIREITO E CIÊNCIAS CONTÁBEIS'];
   var STEPS = ['01 · PRIMEIRO CONTATO', '02 · CONVERSA INICIAL', '03 · ESCOPO E DOCUMENTOS', '04 · ORIENTAÇÃO'];
 
   function clamp(x, a, b) { if (a === undefined) { a = 0; b = 1; } return x < a ? a : x > b ? b : x; }
