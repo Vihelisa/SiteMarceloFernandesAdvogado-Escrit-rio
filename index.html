@@ -173,12 +173,12 @@ nav.main .logo{display:block;height:calc(68*var(--u));width:auto;filter:drop-sha
 }
 
 /* ---------- Conteúdo (fundo branco) ---------- */
-#topbar{position:fixed;left:0;right:0;top:0;z-index:20;height:68px;display:flex;align-items:center;gap:24px;padding:0 clamp(16px,4vw,56px);background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #E6E2D8;color:var(--ink);transform:translateY(-100%);transition:transform .35s}
+#topbar{position:fixed;left:0;right:0;top:0;z-index:20;height:68px;display:flex;align-items:center;gap:24px;padding:0 clamp(16px,4vw,56px);background:var(--gold);border-bottom:1px solid rgba(31,42,68,.18);color:var(--ink);transform:translateY(-100%);transition:transform .35s}
 #topbar.show{transform:none}
 #topbar .brand img{display:block;height:42px;width:auto}
 
 #topbar nav{margin-left:auto;display:flex;gap:26px;font-size:14px;font-weight:500}
-#topbar nav a:hover{color:#8C6A33}
+#topbar nav a{transition:color .2s}#topbar nav a:hover{color:#fff}
 .page{background:#fff;color:#28324A;font-size:17px;line-height:1.7}
 .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
 .sec{padding:clamp(64px,9vw,112px) 0;border-top:1px solid #EEEAE1}
@@ -201,8 +201,11 @@ nav.main .logo{display:block;height:calc(68*var(--u));width:auto;filter:drop-sha
 .chan li{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
 .chan small{width:90px;flex:none;font-size:11px;letter-spacing:.22em;color:#E2CFA8;font-weight:600}
 .chan a{font-size:18px}.chan a:hover{color:#E2CFA8}
-.btn{display:inline-flex;align-items:center;height:52px;padding:0 28px;margin-top:28px;background:var(--gold);color:var(--ink);font-size:13px;letter-spacing:.2em;font-weight:600}
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 24px;white-space:nowrap;margin-top:28px;background:var(--gold);color:var(--ink);font-size:13px;letter-spacing:.2em;font-weight:600}
 .btn:hover{filter:brightness(1.08)}
+.btn .wa{width:20px;height:20px;margin-right:10px;flex:none}
+.contact .btn{letter-spacing:.14em}
+@media (max-width:420px){.contact .btn{letter-spacing:.08em;padding:0 16px;font-size:12px}.btn .wa{margin-right:8px}}
 .note{margin-top:16px;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.68);max-width:52ch}
 footer{background:#0f1830;color:rgba(255,255,255,.7);font-size:13.5px;padding:36px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
@@ -390,12 +393,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
     <div class="cols">
       <div>
         <p class="muted">Atendimento on-line e reuniões presenciais agendadas, com local e horário confirmados previamente. São Paulo/SP como referência; para outras cidades e estados, a disponibilidade é avaliada conforme o assunto.</p>
-        <p class="muted" style="margin-top:16px">Para o primeiro contato, informe seu nome, um telefone ou e-mail, o assunto e, se houver, o prazo. Após a conversa inicial, definimos o escopo e indicamos quais documentos serão necessários.</p>
-        <a class="btn" href="mailto:marceloafernandes@adv.oabsp.org.br?subject=Solicita%C3%A7%C3%A3o%20de%20reuni%C3%A3o&body=Nome%3A%0ATelefone%20ou%20e-mail%3A%0AAssunto%3A%0APrazo%20(se%20houver)%3A%0A">SOLICITAR REUNIÃO POR E-MAIL</a>
+        <p class="muted" style="margin-top:16px">Para o primeiro contato pelo WhatsApp, informe seu nome, o assunto e, se houver, o prazo. Após a conversa inicial, definimos o escopo e indicamos quais documentos serão necessários.</p>
+        <a class="btn" href="https://wa.me/5511957767714?text=Ol%C3%A1%2C%20Dr.%20Marcelo.%20Gostaria%20de%20solicitar%20uma%20reuni%C3%A3o.%0A%0ANome%3A%0AAssunto%3A%0APrazo%20%28se%20houver%29%3A" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>SOLICITAR REUNIÃO NO WHATSAPP</a>
         <p class="note">Aguarde orientação antes de enviar documentos sigilosos. O envio da mensagem não formaliza a contratação nem confirma o acompanhamento de prazos.</p>
       </div>
       <ul class="chan">
-        <li><small>TELEFONE</small><a href="tel:+5511957767714">(11) 95776-7714</a></li>
+        <li><small>WHATSAPP</small><a href="https://wa.me/5511957767714" target="_blank" rel="noopener">(11) 95776-7714</a></li>
         <li><small>E-MAIL</small><a href="mailto:marceloafernandes@adv.oabsp.org.br">marceloafernandes@<wbr>adv.oabsp.org.br</a></li>
         <li><small>LINKEDIN</small><a href="https://www.linkedin.com/in/marcelo-adelino-fernandes-19b0a536/" target="_blank" rel="noopener">Marcelo Adelino Fernandes ↗</a></li>
         <li><small>LOCAL</small><span>São Paulo/SP · atendimento mediante agendamento</span></li>
