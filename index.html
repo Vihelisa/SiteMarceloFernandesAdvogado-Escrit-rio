@@ -22,7 +22,7 @@ body{font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialia
 .u{position:absolute}
 
 #ride{position:relative;height:1000vh}
-#stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#16213f}
+#stage{position:sticky;top:0;height:100vh;overflow:hidden;overflow:clip;background:#16213f}
 .layer{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
 .layer img{position:absolute;left:0;top:0;display:block;max-width:none}
 #halo{position:absolute;width:calc(360*var(--u));height:calc(360*var(--u));margin:calc(-180*var(--u)) 0 0 calc(-180*var(--u));border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.55) 0%,rgba(255,196,120,.18) 40%,rgba(255,196,120,0) 70%);opacity:0;pointer-events:none;mix-blend-mode:screen}
@@ -101,13 +101,21 @@ nav.main .logo{display:block;height:calc(68*var(--u));width:auto;filter:drop-sha
 .panel h2{margin-top:calc(6*var(--u));font-size:calc(64*var(--u));line-height:1;font-weight:400}
 .panel p{margin-top:calc(18*var(--u));font-size:calc(19*var(--u));line-height:1.6;color:rgba(255,255,255,.9)}
 .panel p.sub{margin-top:calc(12*var(--u));font-size:calc(17.5*var(--u));color:rgba(255,255,255,.8)}
-#p1 .ey{font-size:calc(46*var(--u));line-height:1.1;color:#fff}
-#p1 .ey::first-letter{color:#E2CFA8}
 .panel p.pwho{margin-top:calc(16*var(--u));padding:calc(12*var(--u)) calc(16*var(--u));border-left:2px solid var(--gold);background:rgba(14,22,44,.45);font-size:calc(16.5*var(--u))}
 .panel p.pwho strong{color:#E2CFA8;font-weight:600}
 #p1 .panel{top:calc(150*var(--u));width:calc(600*var(--u))}
 .chips{display:flex;flex-wrap:wrap;gap:calc(8*var(--u));margin-top:calc(16*var(--u))}
-.chips span{border:1px solid rgba(255,255,255,.45);padding:calc(8*var(--u)) calc(14*var(--u));font-size:calc(12*var(--u));letter-spacing:.14em;font-weight:500;background:rgba(22,32,66,.4)}
+.chips span,.chip{border:1px solid rgba(255,255,255,.45);padding:calc(8*var(--u)) calc(14*var(--u));font-size:calc(12*var(--u));letter-spacing:.14em;font-weight:500;background:rgba(22,32,66,.4);color:#fff;transition:background .25s,color .25s,border-color .25s}
+.chip{cursor:pointer;font-family:inherit}
+.chip:hover,.chip:focus-visible,.chip.sel{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:600;outline:none}
+#p2 .panel{top:calc(170*var(--u));width:calc(560*var(--u))}
+.adet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s,transform .7s}
+.adet.open{grid-template-rows:1fr}
+.adin{overflow:hidden}
+.adet.open .adin{margin-top:calc(16*var(--u));padding:calc(16*var(--u)) calc(20*var(--u));border-left:2px solid var(--gold);background:rgba(14,22,44,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.adin h3{font-size:calc(24*var(--u));font-weight:400;color:#E2CFA8}
+.panel .adin p{margin-top:calc(8*var(--u));font-size:calc(16.5*var(--u))}
+#ui section:not(.on) button{pointer-events:none}
 
 .fx{opacity:0;filter:blur(10px);transform:translateY(calc(26*var(--u)));transition:opacity .7s cubic-bezier(.2,.8,.2,1),filter .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none !important}
 .on .fx{opacity:1;filter:none;transform:none;pointer-events:auto !important}
@@ -136,6 +144,7 @@ nav.main .logo{display:block;height:calc(68*var(--u));width:auto;filter:drop-sha
   .explore{left:calc(40*var(--u));right:auto;top:auto;bottom:calc(130*var(--u))}
   #tags{display:none}
   #p1 .panel{width:auto;top:calc(140*var(--u))}
+  #p2 .panel{width:auto;top:calc(140*var(--u))}
   .shadeV{background:linear-gradient(180deg,rgba(14,22,44,.82) 0%,rgba(14,22,44,.6) 42%,rgba(14,22,44,0) 66%,rgba(14,22,44,.65) 100%)}
   .fcta{left:calc(40*var(--u));right:auto;top:auto;bottom:calc(130*var(--u));flex-wrap:wrap}
   .fin .h1{font-size:calc(54*var(--u))}
@@ -158,14 +167,6 @@ nav.main .logo{display:block;height:calc(68*var(--u));width:auto;filter:drop-sha
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}
 .cols p+p{margin-top:16px}
 .muted{color:#5A6378}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
-.card{border:1px solid #E6E2D8;padding:28px 26px 30px;border-top:3px solid var(--gold);background:#FCFBF8}
-.card small{font-size:12px;letter-spacing:.2em;color:#8C6A33;font-weight:600}
-.card h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:var(--ink);font-size:22px;line-height:1.25;margin:10px 0 12px}
-.card p{font-size:15.5px;line-height:1.65;color:#4A5468}
-.card.hl{background:var(--ink);border-color:var(--ink);border-top-color:var(--gold)}
-.card.hl h3{color:#fff}.card.hl p{color:rgba(255,255,255,.82)}.card.hl small{color:#E2CFA8}
-.who{margin-top:36px;padding:22px 26px;background:#F5F2EA;border-left:3px solid var(--gold);font-size:16px}
 .prof{display:grid;grid-template-columns:340px 1fr;gap:clamp(28px,5vw,64px);align-items:start}
 .portrait{aspect-ratio:4/5;background:linear-gradient(160deg,#1F2A44,#16213f 60%,#0f1830);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#E2CFA8;text-align:center}
 .portrait img{width:78%;height:auto}
@@ -195,11 +196,10 @@ nav.main .logo{display:block;height:calc(68*var(--u));width:auto;filter:drop-sha
 footer{background:#0f1830;color:rgba(255,255,255,.7);font-size:13.5px;padding:36px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
 @media (max-width:900px){
-  .cols,.prof{grid-template-columns:1fr}.cards{grid-template-columns:1fr}
+  .cols,.prof{grid-template-columns:1fr}
   .portrait{max-width:300px}
   #topbar nav{display:none}
 }
-@media (min-width:901px) and (max-width:1100px){.cards{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;animation:none !important}}
 </style>
 </head>
@@ -224,11 +224,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
       <a href="#" class="brand" data-go="0"><img class="logo" src="assets/logo/logo-mf-horizontal.png" alt="MF · Marcelo A. Fernandes · Advocacia e Consultoria Jurídica"></a>
       <div class="links">
         <a href="#" data-go="2.5">O escritório</a>
-        <a href="#areas">Áreas de atuação</a>
+        <a href="#" data-go="4.6">Áreas de atuação</a>
         <a href="#perfil">Perfil profissional</a>
         <a href="#contato">Contato</a>
       </div>
-      <a href="#areas" class="burger" aria-label="Ir para o conteúdo"><i></i><i></i><i></i></a>
+      <a href="#" data-go="4.6" class="burger" aria-label="Ir para o conteúdo"><i></i><i></i><i></i></a>
     </nav>
 
     <div class="hero u" id="hero">
@@ -236,7 +236,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
         <div class="eyebrow serif">Marcelo Adelino Fernandes</div>
         <h1 class="h1 serif">ADVOCACIA<br>TRIBUTÁRIA<br>E ADUANEIRA.</h1>
         <p class="lead">Orientação jurídica para empresas e profissionais que compram, vendem, importam e exportam.</p>
-        <div class="hcta"><a href="#areas" class="solid">ÁREAS DE ATUAÇÃO</a><a href="#contato" class="ghost">CONTATO</a></div>
+        <div class="hcta"><a href="#" data-go="4.6" class="solid">ÁREAS DE ATUAÇÃO</a><a href="#contato" class="ghost">CONTATO</a></div>
       </div>
     </div>
     <div class="dots u" id="dots"><i></i><i class="on"></i><i></i></div>
@@ -278,18 +278,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
     </div>
 
     <section id="p1" aria-label="O escritório"><div class="panel u">
-      <div class="ey serif fx">I · O escritório</div>
+      <div class="ey serif fx">I · A venda</div>
+      <h2 class="serif fx d1">O escritório.</h2>
       <p class="fx d2">O trabalho começa com a escuta do cliente e a análise dos documentos da operação, com clareza e sigilo.</p>
       <p class="sub fx d3">O escritório orienta empresas e profissionais em questões tributárias e aduaneiras. A partir dessa análise, explica as alternativas jurídicas, os riscos e os prazos.</p>
       <p class="sub fx d3">A formação em Direito e em Ciências Contábeis permite examinar a mesma operação sob diferentes perspectivas. Em uma importação, por exemplo, a análise relaciona o contrato, as notas fiscais e os registros de estoque às condições do regime aduaneiro.</p>
       <p class="pwho fx d4"><strong>Quem pode ser atendido:</strong> empresas e pessoas físicas com questões nessas áreas, especialmente produtores rurais e profissionais que atuam nas cadeias de fornecimento.</p>
     </div></section>
 
-    <section id="p2" aria-label="Equilíbrio"><div class="panel u" style="width:calc(540*var(--u))">
+    <section id="p2" aria-label="Áreas de atuação"><div class="panel u">
       <div class="ey serif fx">II · A balança</div>
-      <h2 class="serif fx d1">Equilíbrio.</h2>
-      <p class="fx d2">Explicamos as alternativas jurídicas, os riscos e os prazos de cada caminho. Áreas de atuação:</p>
-      <div class="chips fx d3"><span>CONSULTORIA TRIBUTÁRIA</span><span>REFORMA TRIBUTÁRIA</span><span>ICMS · SP</span><span>DIREITO ADUANEIRO</span><span>DEFESA ADMINISTRATIVA</span><span>AGRONEGÓCIO</span></div>
+      <h2 class="serif fx d1">Áreas de atuação.</h2>
+      <p class="fx d2">Explicamos as alternativas jurídicas, os riscos e os prazos de cada caminho. Com atuação em comércio exterior e na tributação do agronegócio. Veja se a sua dúvida está entre os temas atendidos:</p>
+      <div class="chips fx d3" role="group" aria-label="Áreas de atuação">
+        <button type="button" class="chip" aria-expanded="false">CONSULTORIA TRIBUTÁRIA</button>
+        <button type="button" class="chip" aria-expanded="false">REFORMA TRIBUTÁRIA</button>
+        <button type="button" class="chip" aria-expanded="false">ICMS · SP</button>
+        <button type="button" class="chip" aria-expanded="false">DIREITO ADUANEIRO</button>
+        <button type="button" class="chip" aria-expanded="false">DEFESA ADMINISTRATIVA</button>
+        <button type="button" class="chip" aria-expanded="false">AGRONEGÓCIO</button>
+      </div>
+      <div class="adet fx d4" id="adet" aria-live="polite"><div class="adin"><h3 class="serif" id="adetT"></h3><p id="adetP"></p></div></div>
     </div></section>
 
     <section id="p3" aria-label="Defesa"><div class="panel u">
@@ -314,7 +323,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
       </div>
       <div class="fcta u">
         <a href="#contato" class="solid fx d4">SOLICITAR REUNIÃO</a>
-        <a href="#areas" class="ghost fx d4">ÁREAS DE ATUAÇÃO</a>
+        <a href="#" data-go="4.6" class="ghost fx d4">ÁREAS DE ATUAÇÃO</a>
       </div>
     </section>
 
@@ -325,24 +334,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
 
 <header id="topbar" aria-label="Menu">
   <a href="#" class="brand" data-go="0"><img src="assets/logo/logo-mf-horizontal-escuro.png" alt="MF · Marcelo A. Fernandes · Advocacia e Consultoria Jurídica"></a>
-  <nav><a href="#" data-go="2.5">O escritório</a><a href="#areas">Áreas de atuação</a><a href="#perfil">Perfil profissional</a><a href="#contato">Contato</a></nav>
+  <nav><a href="#" data-go="2.5">O escritório</a><a href="#" data-go="4.6">Áreas de atuação</a><a href="#perfil">Perfil profissional</a><a href="#contato">Contato</a></nav>
 </header>
 
 <main class="page">
 
-  <section class="sec" id="areas"><div class="wrap">
-    <div class="kick">Áreas de atuação</div>
-    <h2>Direito Tributário Empresarial e Direito Aduaneiro.</h2>
-    <p class="muted" style="max-width:62ch">Com atuação em comércio exterior e na tributação do agronegócio. Veja se a sua dúvida está entre os temas atendidos.</p>
-    <div class="cards">
-      <article class="card hl"><small>01</small><h3>Reforma Tributária do Consumo</h3><p>Estudos sobre CBS, IBS e Imposto Seletivo, considerando preços, contratos de fornecimento e créditos durante a transição.</p></article>
-      <article class="card"><small>02</small><h3>Consultoria tributária</h3><p>Pareceres sobre compras, vendas e serviços. Revisão de créditos, pedidos de restituição, ressarcimento e compensação. Orientação sobre controles fiscais e obrigações acessórias.</p></article>
-      <article class="card"><small>03</small><h3>ICMS em São Paulo</h3><p>Análise de enquadramento, pedidos, alterações e prorrogações de regimes especiais, incluindo o RESE.</p></article>
-      <article class="card"><small>04</small><h3>Direito Aduaneiro</h3><p>Drawback, RECOF, RECOF-SPED, ex-tarifários e restituição do Imposto de Importação. Revisão de atos, controles e documentos de exportação.</p></article>
-      <article class="card"><small>05</small><h3>Defesa administrativa</h3><p>Análise de intimações e autos de infração, organização de provas, impugnações e recursos federais e estaduais.</p></article>
-      <article class="card"><small>06</small><h3>Agronegócio</h3><p>Orientação sobre insumos, comercialização da produção rural, operações interestaduais e exportações.</p></article>
-    </div>
-  </div></section>
 
   <section class="sec" id="perfil"><div class="wrap">
     <div class="kick">Perfil profissional</div>
@@ -436,7 +432,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
     { k: 4, u: 0.6, v: 0.58, a: 7.85, b: 8.55 },
     { k: 4, u: 0.8, v: 0.88, a: 7.95, b: 8.55 }
   ];
-  var SCENES = ['O ESCRITÓRIO', 'EQUILÍBRIO', 'DEFESA', 'FUNDAMENTO'];
+  var SCENES = ['O ESCRITÓRIO', 'ÁREAS', 'DEFESA', 'FUNDAMENTO'];
   var INFO = ['TRIBUTÁRIO E ADUANEIRO', 'ALTERNATIVAS, RISCOS E PRAZOS', 'DEFESA ADMINISTRATIVA', 'DIREITO E CIÊNCIAS CONTÁBEIS'];
   var STEPS = ['01 · PRIMEIRO CONTATO', '02 · CONVERSA INICIAL', '03 · ESCOPO E DOCUMENTOS', '04 · ORIENTAÇÃO'];
 
@@ -463,6 +459,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var topbar = $('topbar');
+
+  // Áreas de atuação no tópico 2
+  var AREAS = [
+    ['Consultoria tributária', 'Pareceres sobre compras, vendas e serviços. Revisão de créditos, pedidos de restituição, ressarcimento e compensação. Orientação sobre controles fiscais e obrigações acessórias.'],
+    ['Reforma Tributária do Consumo', 'Estudos sobre CBS, IBS e Imposto Seletivo, considerando preços, contratos de fornecimento e créditos durante a transição.'],
+    ['ICMS em São Paulo', 'Análise de enquadramento, pedidos, alterações e prorrogações de regimes especiais, incluindo o RESE.'],
+    ['Direito Aduaneiro', 'Drawback, RECOF, RECOF-SPED, ex-tarifários e restituição do Imposto de Importação. Revisão de atos, controles e documentos de exportação.'],
+    ['Defesa administrativa', 'Análise de intimações e autos de infração, organização de provas, impugnações e recursos federais e estaduais.'],
+    ['Agronegócio', 'Orientação sobre insumos, comercialização da produção rural, operações interestaduais e exportações.']
+  ];
+  stage.addEventListener('scroll', function () { stage.scrollTop = 0; stage.scrollLeft = 0; });
+  var chips = [].slice.call(document.querySelectorAll('#p2 .chip')), adet = $('adet');
+  chips.forEach(function (c, i) {
+    c.setAttribute('aria-controls', 'adet');
+    c.addEventListener('click', function () {
+      var was = c.classList.contains('sel');
+      chips.forEach(function (o) { o.classList.remove('sel'); o.setAttribute('aria-expanded', 'false'); });
+      if (was) { adet.classList.remove('open'); return; }
+      c.classList.add('sel'); c.setAttribute('aria-expanded', 'true');
+      $('adetT').textContent = AREAS[i][0]; $('adetP').textContent = AREAS[i][1];
+      adet.classList.add('open');
+    });
+  });
   function scrollToTime(t) {
     var total = ride.offsetHeight - window.innerHeight;
     window.scrollTo({ top: ride.offsetTop + (t / 10) * 0.96 * total, behavior: reduce ? 'auto' : 'smooth' });
