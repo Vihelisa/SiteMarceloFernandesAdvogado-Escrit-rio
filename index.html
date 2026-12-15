@@ -117,6 +117,17 @@ nav.main .logo{display:block;height:calc(68*var(--u));width:auto;filter:drop-sha
 .panel .adin p{margin-top:calc(8*var(--u));font-size:calc(16.5*var(--u))}
 #ui section:not(.on) button{pointer-events:none}
 #p3 .panel{top:calc(160*var(--u));width:calc(580*var(--u))}
+#p4 .panel{top:calc(150*var(--u));width:calc(640*var(--u))}
+.panel p.pname{font-size:calc(26*var(--u));line-height:1.2;color:#fff}
+.panel p.pname span{display:block;margin-top:calc(6*var(--u));font-family:Montserrat,system-ui,sans-serif;font-size:calc(12.5*var(--u));letter-spacing:.2em;font-weight:600;color:#E2CFA8}
+.pcols{display:grid;grid-template-columns:1.05fr 1fr;gap:calc(28*var(--u));margin-top:calc(18*var(--u));padding-top:calc(16*var(--u));border-top:1px solid rgba(226,207,168,.35)}
+.pcols h4{font-size:calc(12*var(--u));letter-spacing:.24em;font-weight:700;color:#E2CFA8;text-transform:uppercase}
+.plist{list-style:none;margin-top:calc(8*var(--u))}
+.plist li{position:relative;padding-left:calc(18*var(--u));margin:calc(5*var(--u)) 0;font-size:calc(15.5*var(--u));line-height:1.45;color:rgba(255,255,255,.88)}
+.plist li::before{content:"";position:absolute;left:0;top:.72em;width:calc(9*var(--u));height:1px;background:var(--gold)}
+.panel .pcols p{margin-top:calc(8*var(--u));font-size:calc(15.5*var(--u));line-height:1.55;color:rgba(255,255,255,.88)}
+.plnk{display:inline-block;margin-top:calc(14*var(--u));font-size:calc(12*var(--u));letter-spacing:.18em;font-weight:600;color:#fff;border-bottom:1px solid var(--gold);padding-bottom:calc(4*var(--u));transition:color .25s}
+.plnk:hover{color:#E2CFA8}
 .qfaq{margin-top:calc(16*var(--u));border-top:1px solid rgba(226,207,168,.35)}
 .qfaq details{border-bottom:1px solid rgba(226,207,168,.35)}
 .qfaq summary{list-style:none;cursor:pointer;position:relative;padding:calc(13*var(--u)) calc(34*var(--u)) calc(13*var(--u)) 0;font-family:'Playfair Display',Georgia,serif;font-size:calc(19*var(--u));line-height:1.35;color:#fff;transition:color .25s}
@@ -153,7 +164,8 @@ nav.main .logo{display:block;height:calc(68*var(--u));width:auto;filter:drop-sha
   .explore{left:calc(40*var(--u));right:auto;top:auto;bottom:calc(130*var(--u))}
   #tags{display:none}
   #p1 .panel{width:auto;top:calc(140*var(--u))}
-  #p2 .panel,#p3 .panel{width:auto;top:calc(140*var(--u))}
+  #p2 .panel,#p3 .panel,#p4 .panel{width:auto;top:calc(140*var(--u))}
+  .pcols{grid-template-columns:1fr;gap:calc(14*var(--u))}
   .shadeV{background:linear-gradient(180deg,rgba(14,22,44,.82) 0%,rgba(14,22,44,.6) 42%,rgba(14,22,44,0) 66%,rgba(14,22,44,.65) 100%)}
   .fcta{left:calc(40*var(--u));right:auto;top:auto;bottom:calc(130*var(--u));flex-wrap:wrap}
   .fin .h1{font-size:calc(54*var(--u))}
@@ -176,16 +188,6 @@ nav.main .logo{display:block;height:calc(68*var(--u));width:auto;filter:drop-sha
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}
 .cols p+p{margin-top:16px}
 .muted{color:#5A6378}
-.prof{display:grid;grid-template-columns:340px 1fr;gap:clamp(28px,5vw,64px);align-items:start}
-.portrait{aspect-ratio:4/5;background:linear-gradient(160deg,#1F2A44,#16213f 60%,#0f1830);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#E2CFA8;text-align:center}
-.portrait img{width:78%;height:auto}
-.portrait span{font-size:11px;letter-spacing:.28em}
-.prof h3{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:clamp(28px,3vw,38px);color:var(--ink);line-height:1.15}
-.oab{display:inline-block;margin-top:8px;font-size:13px;letter-spacing:.2em;font-weight:600;color:#8C6A33}
-.prof h4{margin:28px 0 10px;font-size:12px;letter-spacing:.24em;color:var(--ink);font-weight:700;text-transform:uppercase}
-.list{list-style:none}.list li{position:relative;padding-left:20px;margin:6px 0}
-.list li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--gold)}
-.lnk{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:13px;letter-spacing:.18em;font-weight:600;color:var(--ink);border-bottom:1px solid var(--gold);padding-bottom:4px}
 .contact{background:var(--ink);color:#fff}
 .contact h2{color:#fff}.contact .kick{color:#E2CFA8}.contact .muted{color:rgba(255,255,255,.75)}
 .chan{list-style:none;margin-top:8px}
@@ -198,8 +200,7 @@ nav.main .logo{display:block;height:calc(68*var(--u));width:auto;filter:drop-sha
 footer{background:#0f1830;color:rgba(255,255,255,.7);font-size:13.5px;padding:36px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
 @media (max-width:900px){
-  .cols,.prof{grid-template-columns:1fr}
-  .portrait{max-width:300px}
+  .cols{grid-template-columns:1fr}
   #topbar nav{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;animation:none !important}}
@@ -227,7 +228,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
       <div class="links">
         <a href="#" data-go="2.5">O escritório</a>
         <a href="#" data-go="4.6">Áreas de atuação</a>
-        <a href="#perfil">Perfil profissional</a>
+        <a href="#" data-go="8.2">Perfil profissional</a>
         <a href="#contato">Contato</a>
       </div>
       <a href="#" data-go="4.6" class="burger" aria-label="Ir para o conteúdo"><i></i><i></i><i></i></a>
@@ -316,11 +317,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
       </div>
     </div></section>
 
-    <section id="p4" aria-label="Fundamento"><div class="panel u">
+    <section id="p4" aria-label="Perfil profissional"><div class="panel u">
       <div class="ey serif fx">IV · O livro</div>
-      <h2 class="serif fx d1">Fundamento.</h2>
-      <p class="fx d2">Marcelo Adelino Fernandes · OAB/SP 530.684</p>
-      <p class="sub fx d3">Formação em Direito e em Ciências Contábeis: a mesma operação examinada sob diferentes perspectivas. Mais de 34 anos de experiência nas áreas fiscal, tributária e de comércio exterior.</p>
+      <h2 class="serif fx d1">Perfil profissional.</h2>
+      <p class="pname serif fx d2">Marcelo Adelino Fernandes <span>ADVOGADO · OAB/SP 530.684</span></p>
+      <p class="sub fx d2">Advogado tributarista, reúne mais de 34 anos de experiência nas áreas fiscal, tributária e de comércio exterior. Atua em consultoria jurídica e defesa administrativa, com atenção aos efeitos das normas sobre as operações das empresas.</p>
+      <div class="pcols fx d3">
+        <div>
+          <h4>Formação</h4>
+          <ul class="plist">
+            <li>Graduação em Direito</li>
+            <li>Graduação em Ciências Contábeis</li>
+            <li>Pós-graduação em Direito Tributário</li>
+            <li>MBA em Finanças e Controladoria</li>
+            <li>MBA em Economia e Gestão do Agronegócio</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Livro e palestras</h4>
+          <p>Autor de livro sobre a Reforma Tributária. Ministra palestras sobre a tributação do consumo e seus reflexos nas empresas.</p>
+          <a class="plnk" href="https://www.linkedin.com/in/marcelo-adelino-fernandes-19b0a536/" target="_blank" rel="noopener">PERFIL NO LINKEDIN ↗</a>
+        </div>
+      </div>
     </div></section>
 
     <section id="finale" aria-label="Contato">
@@ -328,7 +346,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
         <div class="eyebrow serif fx">MF Advocacia e Consultoria Jurídica</div>
         <h2 class="h1 serif fx d1">SUA OPERAÇÃO,<br>BEM ORIENTADA.</h2>
         <p class="fx d2">Atendimento on-line e reuniões presenciais agendadas. Atendimento mediante agendamento.</p>
-        <a href="#perfil" class="pv fx d3">PERFIL PROFISSIONAL</a>
+        <a href="#" data-go="8.2" class="pv fx d3">PERFIL PROFISSIONAL</a>
       </div>
       <div class="fcta u">
         <a href="#contato" class="solid fx d4">SOLICITAR REUNIÃO</a>
@@ -343,35 +361,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
 
 <header id="topbar" aria-label="Menu">
   <a href="#" class="brand" data-go="0"><img src="assets/logo/logo-mf-horizontal-escuro.png" alt="MF · Marcelo A. Fernandes · Advocacia e Consultoria Jurídica"></a>
-  <nav><a href="#" data-go="2.5">O escritório</a><a href="#" data-go="4.6">Áreas de atuação</a><a href="#perfil">Perfil profissional</a><a href="#contato">Contato</a></nav>
+  <nav><a href="#" data-go="2.5">O escritório</a><a href="#" data-go="4.6">Áreas de atuação</a><a href="#" data-go="8.2">Perfil profissional</a><a href="#contato">Contato</a></nav>
 </header>
 
 <main class="page">
 
 
-  <section class="sec" id="perfil"><div class="wrap">
-    <div class="kick">Perfil profissional</div>
-    <div class="prof" style="margin-top:28px">
-      <!-- Troque este bloco pelo retrato profissional: <img src="assets/marcelo.jpg" alt="Marcelo Adelino Fernandes"> -->
-      <div class="portrait" aria-hidden="true"><img src="assets/logo/logo-mf.png" alt=""></div>
-      <div>
-        <h3>Marcelo Adelino Fernandes</h3>
-        <span class="oab">ADVOGADO · OAB/SP 530.684</span>
-        <p style="margin-top:20px">Advogado tributarista, reúne mais de 34 anos de experiência nas áreas fiscal, tributária e de comércio exterior. Atua em consultoria jurídica e defesa administrativa, com atenção aos efeitos das normas sobre as operações das empresas.</p>
-        <h4>Formação</h4>
-        <ul class="list">
-          <li>Graduação em Direito</li>
-          <li>Graduação em Ciências Contábeis</li>
-          <li>Pós-graduação em Direito Tributário</li>
-          <li>MBA em Finanças e Controladoria</li>
-          <li>MBA em Economia e Gestão do Agronegócio</li>
-        </ul>
-        <h4>Livro e palestras</h4>
-        <p>Autor de livro sobre a Reforma Tributária. Ministra palestras sobre a tributação do consumo e seus reflexos nas empresas.</p>
-        <a class="lnk" href="https://www.linkedin.com/in/marcelo-adelino-fernandes-19b0a536/" target="_blank" rel="noopener">PERFIL NO LINKEDIN ↗</a>
-      </div>
-    </div>
-  </div></section>
 
 
   <section class="sec contact" id="contato"><div class="wrap">
@@ -437,7 +432,7 @@ window.addEventListener('pageshow', function () { window.scrollTo(0, 0); });
     { k: 4, u: 0.6, v: 0.58, a: 7.85, b: 8.55 },
     { k: 4, u: 0.8, v: 0.88, a: 7.95, b: 8.55 }
   ];
-  var SCENES = ['O ESCRITÓRIO', 'ÁREAS', 'DÚVIDAS', 'FUNDAMENTO'];
+  var SCENES = ['O ESCRITÓRIO', 'ÁREAS', 'DÚVIDAS', 'PERFIL'];
   var INFO = ['TRIBUTÁRIO E ADUANEIRO', 'ALTERNATIVAS, RISCOS E PRAZOS', 'PRAZOS E PROVIDÊNCIAS', 'DIREITO E CIÊNCIAS CONTÁBEIS'];
   var STEPS = ['01 · PRIMEIRO CONTATO', '02 · CONVERSA INICIAL', '03 · ESCOPO E DOCUMENTOS', '04 · ORIENTAÇÃO'];
 
