@@ -191,6 +191,13 @@ nav.main .logo{display:block;height:calc(68*var(--u));width:auto;filter:drop-sha
 .contact{background:var(--ink);color:#fff}
 .contact h2{color:#fff}.contact .kick{color:#E2CFA8}.contact .muted{color:rgba(255,255,255,.75)}
 .chan{list-style:none;margin-top:8px}
+.cgrid{display:grid;grid-template-columns:300px 1fr;gap:clamp(32px,5vw,64px);align-items:start;max-width:1320px}
+.cphoto{margin:0}
+.cframe{position:relative}
+.cframe::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--gold);pointer-events:none}
+.cframe img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.cphoto figcaption{margin-top:30px;font-family:'Playfair Display',Georgia,serif;font-size:20px;color:#fff;line-height:1.3}
+.cphoto figcaption span{display:block;margin-top:6px;font-family:Montserrat,system-ui,sans-serif;font-size:11px;letter-spacing:.24em;font-weight:600;color:#E2CFA8}
 .chan li{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
 .chan small{width:90px;flex:none;font-size:11px;letter-spacing:.22em;color:#E2CFA8;font-weight:600}
 .chan a{font-size:18px}.chan a:hover{color:#E2CFA8}
@@ -199,8 +206,11 @@ nav.main .logo{display:block;height:calc(68*var(--u));width:auto;filter:drop-sha
 .note{margin-top:16px;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.68);max-width:52ch}
 footer{background:#0f1830;color:rgba(255,255,255,.7);font-size:13.5px;padding:36px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+@media (min-width:901px) and (max-width:1180px){.contact .cols{grid-template-columns:1fr}}
 @media (max-width:900px){
   .cols{grid-template-columns:1fr}
+  .cgrid{grid-template-columns:1fr}
+  .cphoto{max-width:260px}
   #topbar nav{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;animation:none !important}}
@@ -369,7 +379,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
 
 
 
-  <section class="sec contact" id="contato"><div class="wrap">
+  <section class="sec contact" id="contato"><div class="wrap cgrid">
+    <figure class="cphoto">
+      <div class="cframe"><img src="assets/marcelo.jpg" alt="Marcelo Adelino Fernandes, advogado" width="800" height="1000" loading="lazy"></div>
+      <figcaption>Marcelo Adelino Fernandes<span>OAB/SP 530.684</span></figcaption>
+    </figure>
+    <div>
     <div class="kick">Contato</div>
     <h2>Atendimento mediante agendamento.</h2>
     <div class="cols">
@@ -381,10 +396,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
       </div>
       <ul class="chan">
         <li><small>TELEFONE</small><a href="tel:+5511957767714">(11) 95776-7714</a></li>
-        <li><small>E-MAIL</small><a href="mailto:marceloafernandes@adv.oabsp.org.br" style="word-break:break-all">marceloafernandes@adv.oabsp.org.br</a></li>
+        <li><small>E-MAIL</small><a href="mailto:marceloafernandes@adv.oabsp.org.br">marceloafernandes@<wbr>adv.oabsp.org.br</a></li>
         <li><small>LINKEDIN</small><a href="https://www.linkedin.com/in/marcelo-adelino-fernandes-19b0a536/" target="_blank" rel="noopener">Marcelo Adelino Fernandes ↗</a></li>
         <li><small>LOCAL</small><span>São Paulo/SP · atendimento mediante agendamento</span></li>
       </ul>
+    </div>
     </div>
   </div></section>
 </main>
