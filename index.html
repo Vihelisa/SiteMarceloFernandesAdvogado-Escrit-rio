@@ -557,6 +557,37 @@ window.addEventListener('pageshow', function () { window.scrollTo(0, 0); });
     var total = ride.offsetHeight - window.innerHeight;
     window.scrollTo({ top: ride.offsetTop + (t / 10) * 0.96 * total, behavior: reduce ? 'auto' : 'smooth' });
   }
+  // Homepage → tópico 1 com um único gesto (rodinha, toque ou teclado)
+  var snapLock = 0;
+  function tNow() { var total = ride.offsetHeight - window.innerHeight; return (window.scrollY - ride.offsetTop) / (0.96 * total) * 10; }
+  function introSnap(dir) {
+    var t = tNow();
+    if (t < -0.05 || t > (dir > 0 ? 2.4 : 2.6)) return false;
+    if (performance.now() < snapLock) return true;
+    if (dir > 0) { snapLock = performance.now() + 1100; scrollToTime(2.5); return true; }
+    if (dir < 0 && t > 0.05) { snapLock = performance.now() + 1100; scrollToTime(0); return true; }
+    return false;
+  }
+  window.addEventListener('wheel', function (e) {
+    if (e.ctrlKey || !e.deltaY || document.body.classList.contains('mlock')) return;
+    if (introSnap(e.deltaY > 0 ? 1 : -1)) e.preventDefault();
+  }, { passive: false });
+  var ty0 = null;
+  window.addEventListener('touchstart', function (e) { ty0 = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+  window.addEventListener('touchmove', function (e) {
+    if (ty0 === null || document.body.classList.contains('mlock')) return;
+    var t = tNow(); if (t < -0.05 || t > 2.6) return;
+    if (e.target.closest && e.target.closest('.panel')) return;
+    var dy = ty0 - e.touches[0].clientY;
+    if (dy > 0 && t > 2.4) return;
+    e.preventDefault();
+    if (Math.abs(dy) > 24) { introSnap(dy > 0 ? 1 : -1); ty0 = null; }
+  }, { passive: false });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+    var k = e.key, dir = (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) ? 1 : (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) ? -1 : 0;
+    if (dir && !document.body.classList.contains('mlock') && introSnap(dir)) e.preventDefault();
+  });
   var qd = [].slice.call(document.querySelectorAll('#p3 details'));
   qd.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) { qd.forEach(function (o) { if (o !== d) o.open = false; }); var pn = d.closest('.panel'); var b = d.getBoundingClientRect(), pb = pn.getBoundingClientRect(); if (b.bottom > pb.bottom) pn.scrollBy({ top: b.bottom - pb.bottom + 8, behavior: 'smooth' }); } }); });
   var mm = $('mmenu'), burgers = [].slice.call(document.querySelectorAll('.burger'));
